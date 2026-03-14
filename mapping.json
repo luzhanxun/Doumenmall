@@ -1,0 +1,20 @@
+[
+  {
+    "merchant_name": "海鲈生鲜专营店",
+    "ware_houses": ["海鲈生鲜专营店"],
+    "platform_fee_rate": 0.03,
+    "admin_fee_rate": 0.02
+  },
+  {
+    "merchant_name": "斗买它官方自营店",
+    "ware_houses": ["斗买它自营店", "斗买它蕉芋粉仓库", "斗买它自营店荔枝仓库"],
+    "platform_fee_rate": 0.02,
+    "admin_fee_rate": 0.01
+  },
+  {
+    "merchant_name": "停云小镇官方自营店",
+    "ware_houses": ["停云小镇官方自营店"],
+    "platform_fee_rate": 0.03,
+    "admin_fee_rate": 0.03
+  }
+]
