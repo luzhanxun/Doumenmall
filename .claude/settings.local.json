@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir /b \"d:\\\\Code\\\\AI\\\\DoumenMall\")",
+      "Bash(python generate_settlements_skill.py --help)",
+      "Bash(python generate_settlements_skill.py --orders input.xlsx --date_range \"2026 年 1 月到 2026 年 2 月\" --output_dir ./test_output)",
+      "Bash(tar -czvf doumen-settlement-skill.tar.gz doumen-settlement-skill/)",
+      "Bash(tar -tzvf doumen-settlement-skill.tar.gz)",
+      "Bash(rm -f openclaw-skill.tar.gz)",
+      "Bash(tar -czvf openclaw-skill.tar.gz openclaw-skill/)"
+    ]
+  }
+}

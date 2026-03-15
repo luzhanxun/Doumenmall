@@ -1,0 +1,68 @@
+{
+  "name": "生成斗买它结算单",
+  "description": "Generate Doumaita merchant settlement files from order Excel exports. Processes uploaded order files and generates settlement files with fee calculations for each merchant.",
+  "trigger": {
+    "type": "phrase",
+    "phrases": [
+      "生成斗买它结算单",
+      "生成斗买它结算",
+      "生成结算单",
+      "这些是斗买它的订单文件",
+      "帮我生成结算单",
+      "generate settlement",
+      "generate merchant settlement"
+    ]
+  },
+  "arguments": [
+    {
+      "name": "order_files",
+      "description": "Order Excel files uploaded by the user",
+      "type": "files",
+      "required": true,
+      "accept": [".xlsx", ".xlsm"]
+    },
+    {
+      "name": "date_range",
+      "description": "Date range for the settlement period (e.g., '2026 年 1 月到 2026 年 2 月')",
+      "type": "string",
+      "required": true,
+      "extract_from_query": true
+    }
+  ],
+  "execution": {
+    "command": "python3",
+    "args": [
+      "${script_dir}/generate_settlements_skill.py",
+      "--orders",
+      "${order_files}",
+      "--date_range",
+      "${date_range}",
+      "--output_dir",
+      "${output_dir}"
+    ],
+    "env": {
+      "PYTHONIOENCODING": "utf-8",
+      "LC_ALL": "C.UTF-8"
+    }
+  },
+  "output": {
+    "type": "files",
+    "description": "Generated settlement Excel files for each merchant"
+  },
+  "examples": [
+    {
+      "input": "这些是斗买它的订单文件，将帮我生成 2026 年 1 月到 2026 年 2 月的结算单。",
+      "description": "User uploads order files and requests settlement for January to February 2026"
+    },
+    {
+      "input": "生成斗买它结算单，日期范围是 2025 年 3 月 -5 月",
+      "description": "User requests settlement for March to May 2025"
+    }
+  ],
+  "notes": [
+    "The skill requires a mapping.json file that defines merchants, warehouses, and fee rates.",
+    "A template.xlsx file can be used for consistent formatting.",
+    "The script will generate one settlement file per merchant based on warehouse assignments.",
+    "Date range formats supported: 'YYYY 年 MM 月到 YYYY 年 MM 月', 'YYYY 年 MM 月 -MM 月', 'YYYY 年 MM 月'"
+  ]
+}
